@@ -13,6 +13,11 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "eslint-config-next"
         update-types: ["version-update:semver-major"]
+      # @types/node must match the Node major the app runs on (CI uses Node 20 and 22), so a jump to
+      # the newest Node's types would let code type-check against APIs the runtime does not have.
+      # Move it together with the CI and deployment Node version, not on its own.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       non-major-dependencies:
         update-types:
