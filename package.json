@@ -78,7 +78,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
-    "@types/node": "^20",
+    "@types/node": "^25",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.4",
