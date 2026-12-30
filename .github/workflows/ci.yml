@@ -45,7 +45,7 @@ jobs:
           NEXT_PUBLIC_FIREBASE_APP_ID: 1:0000000000:web:placeholder
 
   firestore-isolation:
-    # Uses only project demo-nexus-ops-isolation and localhost emulators.
+    # Uses only project demo-nexusena-ops-isolation and localhost emulators.
     # Never authenticate with, deploy to or mutate a production Firebase project.
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -69,7 +69,7 @@ jobs:
         run: npm ci
 
       - name: Exercise real localhost Alice/Bob permission boundaries
-        run: npx --yes firebase-tools@14 emulators:exec --only auth,firestore --project demo-nexus-ops-isolation "npm run test:firestore:emulator"
+        run: npx --yes firebase-tools@14 emulators:exec --only auth,firestore --project demo-nexusena-ops-isolation "npm run test:firestore:emulator"
         env:
           CI: '1'
-          FIREBASE_PROJECT_ID: demo-nexus-ops-isolation
+          FIREBASE_PROJECT_ID: demo-nexusena-ops-isolation

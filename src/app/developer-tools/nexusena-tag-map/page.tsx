@@ -2,14 +2,14 @@
 
 import { useRef, useState, type ChangeEvent } from 'react';
 import Link from 'next/link';
-import { readLocalNexusTagMap } from '@/lib/nexus-tag-map-file';
-import type { ParsedTagMap } from '@/lib/nexus-tag-map';
+import { readLocalNexusenaTagMap } from '@/lib/nexusena-tag-map-file';
+import type { ParsedTagMap } from '@/lib/nexusena-tag-map';
 
 /**
  * Local, read-only viewer: never uploads JSON or puts it in Firebase, model
  * prompts, browser storage, URL parameters, or telemetry. No plant control.
  */
-export default function NexusTagMapViewer() {
+export default function NexusenaTagMapViewer() {
   const [map, setMap] = useState<ParsedTagMap | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -30,7 +30,7 @@ export default function NexusTagMapViewer() {
     }
     setLoading(true);
     try {
-      const parsed = await readLocalNexusTagMap(file);
+      const parsed = await readLocalNexusenaTagMap(file);
       if (requestId === selection.current) setMap(parsed);
     } catch (cause) {
       if (requestId === selection.current) {
@@ -62,7 +62,7 @@ export default function NexusTagMapViewer() {
           Back to Ops-Copilot
         </Link>
         <header className="space-y-2">
-          <h1 className="text-2xl font-bold tracking-tight">NEXUS Tag Map v1</h1>
+          <h1 className="text-2xl font-bold tracking-tight">NEXUSENA Tag Map v1</h1>
           <p className="max-w-3xl text-sm text-slate-300">
             Inspect a Vision2DCS-reviewed engineering concept locally. This page
             does not upload, synchronize or save the file. It does not connect
@@ -73,9 +73,9 @@ export default function NexusTagMapViewer() {
         <section aria-labelledby="local-file-title" className="space-y-4 rounded-xl border border-slate-700 bg-slate-900 p-5">
           <h2 id="local-file-title" className="font-semibold">Open a local JSON export</h2>
           <label className="block space-y-2 text-sm">
-            <span className="text-slate-300">Choose a NEXUS Tag Map v1 file (maximum 1 MiB)</span>
+            <span className="text-slate-300">Choose a NEXUSENA Tag Map v1 file (maximum 1 MiB)</span>
             <input
-              aria-label="NEXUS Tag Map JSON file"
+              aria-label="NEXUSENA Tag Map JSON file"
               type="file"
               accept=".json,application/json"
               onChange={onSelect}

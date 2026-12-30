@@ -10,9 +10,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'Ops-Copilot | NEXUS',
-  description: 'NEXUS Ops-Copilot: document-grounded industrial troubleshooting with reviewed checklists.',
-  icons: { icon: '/nexus-x.svg' },
+  title: 'Ops-Copilot | NEXUSENA',
+  description: 'NEXUSENA Ops-Copilot: document-grounded industrial troubleshooting with reviewed checklists.',
+  icons: { icon: '/nexusena-x.svg' },
 };
 
 export default function RootLayout({

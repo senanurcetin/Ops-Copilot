@@ -3,7 +3,7 @@ import { getFirestore } from 'firebase-admin/firestore';
 import { createFirestoreWebhookOutbox } from '../../scripts/github-webhook-firestore-outbox.mjs';
 
 const [mode, deliveryId] = process.argv.slice(2);
-const project = 'demo-nexus-ops-isolation';
+const project = 'demo-nexusena-ops-isolation';
 if (process.env.FIREBASE_PROJECT_ID !== project ||
     process.env.FIREBASE_AUTH_EMULATOR_HOST !== '127.0.0.1:9099' ||
     !/^127\.0\.0\.1:[0-9]{1,5}$/.test(process.env.FIRESTORE_EMULATOR_HOST ?? '') ||

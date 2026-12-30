@@ -7,7 +7,7 @@ SDK test clients in Ops-Copilot. No real factory data or live billing.
 
 ## 1. Safety invariants
 
-- Only use Firebase demo project **demo-nexus-ops-isolation** with
+- Only use Firebase demo project **demo-nexusena-ops-isolation** with
   **127.0.0.1:8080** (Firestore) and **127.0.0.1:9099** (Auth).
 - Do not use real service-account credentials, real GitHub webhook
   secrets or production environment variables in a test.
@@ -26,10 +26,10 @@ Node 22 and the Firebase Auth and Firestore emulators. Its emulator
 command is:
 
 ~~~bash
-npx --yes firebase-tools@14 emulators:exec --only auth,firestore --project demo-nexus-ops-isolation "npm run test:firestore:emulator"
+npx --yes firebase-tools@14 emulators:exec --only auth,firestore --project demo-nexusena-ops-isolation "npm run test:firestore:emulator"
 ~~~
 
-The CI job sets CI=1 and FIREBASE_PROJECT_ID=demo-nexus-ops-isolation.
+The CI job sets CI=1 and FIREBASE_PROJECT_ID=demo-nexusena-ops-isolation.
 Use that job's recorded GitHub Actions run/job and exact commit SHA
 for the evidence record. **This document does not trigger a workflow.**
 

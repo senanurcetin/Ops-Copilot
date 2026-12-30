@@ -113,8 +113,8 @@ export default function LoginPage() {
             <Card className="ops-login-card w-full max-w-[440px] border-slate-700 shadow-2xl">
                 <CardHeader className="text-center">
                     <div className="mx-auto mb-4 flex flex-col items-center gap-2">
-                        <Image src="/nexus-x.svg" width={64} height={64} alt="" aria-hidden="true" unoptimized />
-                        <Image src="/nexus-wordmark.svg" width={180} height={54} alt="NEXUS" unoptimized />
+                        <Image src="/nexusena-x.svg" width={64} height={64} alt="" aria-hidden="true" unoptimized />
+                        <Image src="/nexusena-wordmark.svg" width={180} height={54} alt="NEXUSENA" unoptimized />
                     </div>
                     <CardTitle className="text-2xl text-slate-50">Ops-Copilot</CardTitle>
                     <CardDescription className="text-slate-300">

@@ -20,7 +20,7 @@ The root package.json test script uses Node's test runner with tsx. It covers do
 
 ## Real localhost Firebase Auth and Firestore emulators
 
-The [CI workflow](../.github/workflows/ci.yml) runs this separate stage with the **demo-nexus-ops-isolation** project and exact localhost emulator addresses. No production Firestore project is authorized.
+The [CI workflow](../.github/workflows/ci.yml) runs this separate stage with the **demo-nexusena-ops-isolation** project and exact localhost emulator addresses. No production Firestore project is authorized.
 
 ~~~bash
 npm run test:firestore:emulator

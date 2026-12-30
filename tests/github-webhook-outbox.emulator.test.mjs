@@ -22,7 +22,7 @@ import { analyzeWebhookRetentionSnapshot } from '../scripts/github-webhook-reten
 import { enqueueAuthorizedGitHubDelivery } from '../scripts/github-webhook-gate.mjs';
 import { createGitHubWebhookRequestHandler } from '../scripts/github-webhook-http.mjs';
 
-const PROJECT_ID = 'demo-nexus-ops-isolation';
+const PROJECT_ID = 'demo-nexusena-ops-isolation';
 const SECRET = 'synthetic-webhook-emulator-only';
 const CONFIG = Object.freeze({
   secret: SECRET,
@@ -355,7 +355,7 @@ test('isolated localhost Firestore transport outage returns 503 and recovery ded
     assert.ok(address && typeof address === 'object');
     const probe = () => fetch(
       'http://127.0.0.1:' + address.port +
-      '/v1/projects/demo-nexus-ops-isolation/databases/(default)/documents',
+      '/v1/projects/demo-nexusena-ops-isolation/databases/(default)/documents',
       {signal: AbortSignal.timeout(2500)},
     );
     const enqueueReal = createFirestoreWebhookOutbox(admin.db);

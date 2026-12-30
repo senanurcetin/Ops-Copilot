@@ -85,7 +85,7 @@
 
 
 
-/* NEXUS 2.0 operator surface — official midnight/cyan/blue/lavender/violet. */
+/* NEXUSENA 2.0 operator surface — official midnight/cyan/blue/lavender/violet. */
 .ops-workspace {
   --background: 213 67% 10%;
   --foreground: 210 55% 95%;
@@ -140,7 +140,7 @@
 @media(max-width:700px){.ops-topbar {padding-inline:.75rem;gap:.65rem;}.ops-topbar h1{font-size:1rem;line-height:1.2}.ops-healthbar > div > div{gap:.4rem 1rem;}}
 @media(prefers-reduced-motion:reduce){.ops-workspace *, .ops-login * {animation-duration:.01ms!important;transition-duration:.01ms!important;}}
 
-/* Public SECOM case study follows the same approved Drive/NEXUS 2.0 identity as the authenticated workspace. */
+/* Public SECOM case study follows the same approved Drive/NEXUSENA 2.0 identity as the authenticated workspace. */
 .ops-case-study {
   --background: 213 67% 10%;
   --foreground: 210 55% 95%;

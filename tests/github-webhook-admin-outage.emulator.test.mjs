@@ -12,7 +12,7 @@ import {formatSyntheticRecoveryEvidence} from '../scripts/github-webhook-recover
 import {createFirestoreWebhookOutbox} from '../scripts/github-webhook-firestore-outbox.mjs';
 
 const execFileAsync = promisify(execFile);
-const project = 'demo-nexus-ops-isolation';
+const project = 'demo-nexusena-ops-isolation';
 const fixturePath = fileURLToPath(new URL('./fixtures/webhook-admin-outage-child.mjs', import.meta.url));
 
 function assertLocalOnly() {

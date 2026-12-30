@@ -12,7 +12,7 @@ const valid=()=>({
 test('synthetic recovery evidence is stable, redacted, aggregate-only and explicitly nonproduction',()=>{
   const evidence=formatSyntheticRecoveryEvidence(valid());
   assert.equal(evidence.kind,'synthetic-webhook-recovery-v1');
-  assert.equal(evidence.environment,'demo-nexus-ops-isolation-localhost');
+  assert.equal(evidence.environment,'demo-nexusena-ops-isolation-localhost');
   assert.equal(evidence.sampleCount,1);
   assert.equal(evidence.measuredReplayVerificationMs,1234);
   assert.equal(evidence.measuredProductionRTO,false);

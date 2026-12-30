@@ -2,7 +2,7 @@
 
 [![Ops-Copilot CI](https://github.com/senanurcetin/Ops-Copilot/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/senanurcetin/Ops-Copilot/actions/workflows/ci.yml)
 
-<p align="right"><img src="docs/assets/nexus-official-midnight.svg" alt="NEXUS Official Midnight brand" width="220"></p>
+<p align="right"><img src="docs/assets/nexusena-official-midnight.svg" alt="NEXUSENA Official Midnight brand" width="220"></p>
 
 Ops-Copilot is an industrial AI assistant for factory operators who need fast, document-grounded troubleshooting support on the production floor. It now also includes a public industrial data science case study built on the UCI SECOM manufacturing dataset, so the repository demonstrates both product engineering and applied ML reasoning.
 
@@ -31,25 +31,25 @@ This repository has two **separate** lines of work:
 
 Portfolio case study: [senanur-cetin.vercel.app/projects/ops-copilot](https://senanur-cetin.vercel.app/projects/ops-copilot)
 
-![NEXUS Ops-Copilot public sign-in screen (real local Chromium, 1440 × 960)](docs/assets/nexus-login-desktop.png)
+![NEXUSENA Ops-Copilot public sign-in screen (real local Chromium, 1440 × 960)](docs/assets/nexusena-login-desktop.png)
 
 <sub>Actual local browser capture of the **public sign-in** page, not an authenticated operator session. Dashboard access remains protected by Firebase.</sub>
 
 <details><summary>Mobile public sign-in · 390 × 844</summary>
 
-<img src="docs/assets/nexus-login-mobile.png" alt="NEXUS Ops-Copilot public login on a mobile Chromium viewport" width="390">
+<img src="docs/assets/nexusena-login-mobile.png" alt="NEXUSENA Ops-Copilot public login on a mobile Chromium viewport" width="390">
 
 </details>
 
 In-app case study route: `/case-study` after running the app locally
 
-Earlier, pre-NEXUS case-study walkthrough (archival): [`docs/assets/ops-copilot-case-study.webm`](docs/assets/ops-copilot-case-study.webm)
+Earlier, pre-NEXUSENA case-study walkthrough (archival): [`docs/assets/ops-copilot-case-study.webm`](docs/assets/ops-copilot-case-study.webm)
 
-![NEXUS Ops-Copilot SECOM public case study (real local Chromium, 1440 × 960)](docs/assets/nexus-secom-case-study-desktop.png)
+![NEXUSENA Ops-Copilot SECOM public case study (real local Chromium, 1440 × 960)](docs/assets/nexusena-secom-case-study-desktop.png)
 
 <details><summary>Mobile SECOM case study · 390 × 844</summary>
 
-<img src="docs/assets/nexus-secom-case-study-mobile.png" alt="NEXUS Ops-Copilot SECOM case-study landing section on mobile Chromium" width="390">
+<img src="docs/assets/nexusena-secom-case-study-mobile.png" alt="NEXUSENA Ops-Copilot SECOM case-study landing section on mobile Chromium" width="390">
 
 </details>
 
@@ -139,9 +139,9 @@ Docs: [integration guide, privacy limits and support](docs/github-actions-integr
 
 With the app running, `/developer-tools/github-actions` reads up to 10 recent runs for a public `owner/repo` through a bounded, cached server-side endpoint and shows linked workflow records, success/failure counts and sampling limits. It needs no token, GitHub App, paid runner or login.
 
-## NEXUS Tag Map
+## NEXUSENA Tag Map
 
-The **NEXUS Tag Map** sidebar link (`/developer-tools/nexus-tag-map`) opens a reviewed JSON export from Vision2DCS (Tag Map v1). The browser validates the file (max 1 MiB) and shows up to 100 matching tag rows with local filtering. The file never leaves the browser (no Firestore, Genkit, server actions or local storage), and clearing it discards the view. The parser validates untrusted JSON (`src/lib/nexus-tag-map.ts`, `tests/nexus-tag-map.test.ts`); CI runs size-boundary and no-network regression tests.
+The **NEXUSENA Tag Map** sidebar link (`/developer-tools/nexusena-tag-map`) opens a reviewed JSON export from Vision2DCS (Tag Map v1). The browser validates the file (max 1 MiB) and shows up to 100 matching tag rows with local filtering. The file never leaves the browser (no Firestore, Genkit, server actions or local storage), and clearing it discards the view. The parser validates untrusted JSON (`src/lib/nexusena-tag-map.ts`, `tests/nexusena-tag-map.test.ts`); CI runs size-boundary and no-network regression tests.
 
 ## Local setup
 
@@ -160,7 +160,7 @@ npm run case-study:refresh   # rebuild SECOM artifacts (Python)
 - **Emulator integration:** `tests/firestore-isolation.emulator.test.ts` creates two anonymous test users (Alice/Bob), proves own-profile/own-message access, rejects cross-user reads and writes, and confirms Admin-only subcollections are denied. A separate `firestore-isolation` GitHub Actions job runs it.
 
 ```bash
-npx firebase-tools emulators:exec --only auth,firestore --project demo-nexus-ops-isolation "npm run test:firestore:emulator"
+npx firebase-tools emulators:exec --only auth,firestore --project demo-nexusena-ops-isolation "npm run test:firestore:emulator"
 ```
 
 `firebase.json` pins Auth to `127.0.0.1:9099` and Firestore to `127.0.0.1:8080` (Emulator UI off). The test refuses to run unless both emulator host variables match and rejects non-`demo-` project IDs, so pass the `demo-` project even if `.firebaserc` points to a real one. No service account, billed resource or real user data is involved. Do not use `firebase deploy` in place of emulator validation.

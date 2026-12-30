@@ -28,7 +28,7 @@ tested scope and public-safe evidence URL. Do not reuse stale results.
 | Gate | Head SHA + run/job + result | Limitations |
 | --- | --- | --- |
 | GitHub Actions lint, typecheck, tests, build | UNVERIFIED | CI uses placeholder Firebase/Gemini values; not real customer traffic |
-| GitHub Actions localhost Auth/Firestore emulator | UNVERIFIED | Must be demo-nexus-ops-isolation; not proof of live IAM or billing |
+| GitHub Actions localhost Auth/Firestore emulator | UNVERIFIED | Must be demo-nexusena-ops-isolation; not proof of live IAM or billing |
 | CircleCI node-quality | UNVERIFIED | Independent CI; exact SHA needed |
 | Vercel deployment status | UNVERIFIED | Distinguish preview, production and domain access controls |
 | Browser E2E including auth/user boundaries | UNVERIFIED | Manual workflow today; not yet a mandatory release gate |

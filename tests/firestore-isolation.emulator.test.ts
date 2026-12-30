@@ -6,7 +6,7 @@ import { getFirestore, connectFirestoreEmulator, doc, setDoc, getDoc, deleteDoc 
 
 // Explicitly opt in to an entirely local emulator test: avoid accidental
 // writes to real projects even if a developer's Firebase CLI is authenticated.
-const projectId = 'demo-nexus-ops-isolation';
+const projectId = 'demo-nexusena-ops-isolation';
 function assertLocalEmulators() {
   const auth = process.env.FIREBASE_AUTH_EMULATOR_HOST;
   const firestore = process.env.FIRESTORE_EMULATOR_HOST;
