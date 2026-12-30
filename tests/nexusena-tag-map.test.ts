@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { parseNexusenaTagMapV1, MAX_NEXUSENA_TAG_MAP_BYTES } from '../src/lib/nexusena-tag-map';
 
 const valid = {
-  schema: 'nexus.industrial.tag-map.v1', version: 1, mode: 'read-only',
+  schema: 'nexusena.industrial.tag-map.v1', version: 1, mode: 'read-only',
   evidence: 'local-human-reviewed-concept',
   generatedAt: '2026-10-17T10:00:00.000Z',
   source: { product: 'Vision2DCS', projectId: 'p1', projectTitle: 'Pump diagram' },
@@ -22,6 +22,12 @@ test('reads the v1 manual export contract as stable, immutable, read-only concep
   assert.ok(Object.isFrozen(result.tags));
   assert.ok(Object.isFrozen(result.tags[0]));
   assert.equal(result.source.projectTitle, 'Pump diagram');
+});
+
+test('still reads files exported under the previous schema id and reports the current one', () => {
+  const result = parseNexusenaTagMapV1(JSON.stringify({ ...valid, schema: 'nexus.industrial.tag-map.v1' }));
+  assert.equal(result.schema, 'nexusena.industrial.tag-map.v1');
+  assert.deepEqual(result, parseNexusenaTagMapV1(JSON.stringify(valid)));
 });
 
 test('fails closed on unsupported versions, commands, fabricated live data and malformed tags', () => {
