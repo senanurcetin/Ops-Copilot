@@ -3,7 +3,9 @@
  * Does not grant permission to operate machinery, read live telemetry or send
  * a file to Firestore/Gemini. All incoming file contents are untrusted.
  */
-export const TAG_MAP_SCHEMA = 'nexus.industrial.tag-map.v1' as const;
+export const TAG_MAP_SCHEMA = 'nexusena.industrial.tag-map.v1' as const;
+// Files exported before the brand rename carry this id. Same contract, still read.
+export const LEGACY_TAG_MAP_SCHEMA = 'nexus.industrial.tag-map.v1' as const;
 export const MAX_NEXUSENA_TAG_MAP_BYTES = 1024 * 1024;
 
 export type ReadOnlyTag = Readonly<{
@@ -46,7 +48,8 @@ export function parseNexusenaTagMapV1(raw: unknown): ParsedTagMap {
   let value: unknown;
   try { value = JSON.parse(raw); } catch { throw new Error('Invalid NEXUSENA tag-map JSON.'); }
   if (!isRecord(value) || !allowed(value, ['schema','version','mode','evidence','generatedAt','source','tags']) ||
-      value.schema !== TAG_MAP_SCHEMA || value.version !== 1 || value.mode !== 'read-only' ||
+      (value.schema !== TAG_MAP_SCHEMA && value.schema !== LEGACY_TAG_MAP_SCHEMA) ||
+      value.version !== 1 || value.mode !== 'read-only' ||
       value.evidence !== 'local-human-reviewed-concept') {
     throw new Error('Unsupported or unsafe NEXUSENA tag-map contract.');
   }

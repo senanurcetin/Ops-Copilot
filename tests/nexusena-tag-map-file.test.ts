@@ -5,7 +5,7 @@ import { readLocalNexusenaTagMap } from '../src/lib/nexusena-tag-map-file';
 import { MAX_NEXUSENA_TAG_MAP_BYTES } from '../src/lib/nexusena-tag-map';
 
 const valid = JSON.stringify({
-  schema: 'nexus.industrial.tag-map.v1',
+  schema: 'nexusena.industrial.tag-map.v1',
   version: 1,
   mode: 'read-only',
   evidence: 'local-human-reviewed-concept',
