@@ -1,10 +1,10 @@
 /**
- * Read-only, offline parser for manually exported Vision2DCS NEXUS Tag Map v1.
+ * Read-only, offline parser for manually exported Vision2DCS NEXUSENA Tag Map v1.
  * Does not grant permission to operate machinery, read live telemetry or send
  * a file to Firestore/Gemini. All incoming file contents are untrusted.
  */
 export const TAG_MAP_SCHEMA = 'nexus.industrial.tag-map.v1' as const;
-export const MAX_NEXUS_TAG_MAP_BYTES = 1024 * 1024;
+export const MAX_NEXUSENA_TAG_MAP_BYTES = 1024 * 1024;
 
 export type ReadOnlyTag = Readonly<{
   tag: string;
@@ -38,17 +38,17 @@ const TAG = /^[A-Z]{1,4}-[0-9]{2,5}[A-Z]?$/;
 const PROJECT_ID = /^[A-Za-z0-9._:-]{1,128}$/;
 const UNSAFE_TEXT = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069]/u;
 
-export function parseNexusTagMapV1(raw: unknown): ParsedTagMap {
-  if (typeof raw !== 'string' || raw.length > MAX_NEXUS_TAG_MAP_BYTES ||
-      new TextEncoder().encode(raw).byteLength > MAX_NEXUS_TAG_MAP_BYTES) {
-    throw new Error('NEXUS tag map must be a JSON file within 1 MiB.');
+export function parseNexusenaTagMapV1(raw: unknown): ParsedTagMap {
+  if (typeof raw !== 'string' || raw.length > MAX_NEXUSENA_TAG_MAP_BYTES ||
+      new TextEncoder().encode(raw).byteLength > MAX_NEXUSENA_TAG_MAP_BYTES) {
+    throw new Error('NEXUSENA tag map must be a JSON file within 1 MiB.');
   }
   let value: unknown;
-  try { value = JSON.parse(raw); } catch { throw new Error('Invalid NEXUS tag-map JSON.'); }
+  try { value = JSON.parse(raw); } catch { throw new Error('Invalid NEXUSENA tag-map JSON.'); }
   if (!isRecord(value) || !allowed(value, ['schema','version','mode','evidence','generatedAt','source','tags']) ||
       value.schema !== TAG_MAP_SCHEMA || value.version !== 1 || value.mode !== 'read-only' ||
       value.evidence !== 'local-human-reviewed-concept') {
-    throw new Error('Unsupported or unsafe NEXUS tag-map contract.');
+    throw new Error('Unsupported or unsafe NEXUSENA tag-map contract.');
   }
   const generatedAt = value.generatedAt;
   if (typeof generatedAt !== 'string' ||
@@ -78,7 +78,7 @@ export function parseNexusTagMapV1(raw: unknown): ParsedTagMap {
         !SIGNAL.has(String(item.signalType)) || !BLOCK.has(String(item.pcs7BlockType))) {
       throw new Error('Invalid or unsafe tag-map instrument.');
     }
-    if (seen.has(item.tag)) throw new Error('Duplicate NEXUS tag-map instrument.');
+    if (seen.has(item.tag)) throw new Error('Duplicate NEXUSENA tag-map instrument.');
     seen.add(item.tag);
     return Object.freeze({
       tag: item.tag,

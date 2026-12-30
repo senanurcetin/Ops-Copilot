@@ -182,10 +182,10 @@ export function OpsDashboard() {
           <SidebarHeader>
             <div className="flex items-center gap-3 p-2">
               <div className="ops-brand-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-lg">
-                <Image src="/nexus-x.svg" width={36} height={36} alt="" aria-hidden="true" unoptimized />
+                <Image src="/nexusena-x.svg" width={36} height={36} alt="" aria-hidden="true" unoptimized />
               </div>
               <div className="group-data-[collapsible=icon]:hidden min-w-0">
-                <Image src="/nexus-wordmark.svg" width={100} height={30} alt="NEXUS" unoptimized className="h-7 w-auto" />
+                <Image src="/nexusena-wordmark.svg" width={100} height={30} alt="NEXUSENA" unoptimized className="h-7 w-auto" />
                 <p className="text-xs font-semibold tracking-wide text-slate-200">Ops-Copilot</p>
               </div>
             </div>
@@ -204,10 +204,10 @@ export function OpsDashboard() {
               <SidebarGroupContent>
                 <SidebarMenu>
                   <SidebarMenuItem>
-                    <SidebarMenuButton asChild tooltip={{ children: 'NEXUS Tag Map viewer' }}>
-                      <Link href="/developer-tools/nexus-tag-map">
+                    <SidebarMenuButton asChild tooltip={{ children: 'NEXUSENA Tag Map viewer' }}>
+                      <Link href="/developer-tools/nexusena-tag-map">
                         <FileJson className="h-4 w-4" />
-                        <span className="group-data-[collapsible=icon]:hidden">NEXUS Tag Map</span>
+                        <span className="group-data-[collapsible=icon]:hidden">NEXUSENA Tag Map</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>

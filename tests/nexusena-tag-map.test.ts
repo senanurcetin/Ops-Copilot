@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseNexusTagMapV1, MAX_NEXUS_TAG_MAP_BYTES } from '../src/lib/nexus-tag-map';
+import { parseNexusenaTagMapV1, MAX_NEXUSENA_TAG_MAP_BYTES } from '../src/lib/nexusena-tag-map';
 
 const valid = {
   schema: 'nexus.industrial.tag-map.v1', version: 1, mode: 'read-only',
@@ -14,7 +14,7 @@ const valid = {
 };
 
 test('reads the v1 manual export contract as stable, immutable, read-only concept data', () => {
-  const result = parseNexusTagMapV1(JSON.stringify(valid));
+  const result = parseNexusenaTagMapV1(JSON.stringify(valid));
   assert.deepEqual(result.tags.map(t => t.tag), ['PT-101', 'TT-102']);
   assert.equal(result.mode, 'read-only');
   assert.equal(result.evidence, 'local-human-reviewed-concept');
@@ -46,18 +46,18 @@ test('fails closed on unsupported versions, commands, fabricated live data and m
     { ...valid, tags: [] },
   ];
   for (const sample of cases) {
-    assert.throws(() => parseNexusTagMapV1(JSON.stringify(sample)));
+    assert.throws(() => parseNexusenaTagMapV1(JSON.stringify(sample)));
   }
 });
 
 test('rejects oversized, malformed and non-string inputs before accepting a map', () => {
-  assert.throws(() => parseNexusTagMapV1('x'.repeat(MAX_NEXUS_TAG_MAP_BYTES + 1)), /1 MiB/);
-  assert.throws(() => parseNexusTagMapV1('{malformed'), /Invalid.*JSON/);
-  assert.throws(() => parseNexusTagMapV1(null), /1 MiB/);
+  assert.throws(() => parseNexusenaTagMapV1('x'.repeat(MAX_NEXUSENA_TAG_MAP_BYTES + 1)), /1 MiB/);
+  assert.throws(() => parseNexusenaTagMapV1('{malformed'), /Invalid.*JSON/);
+  assert.throws(() => parseNexusenaTagMapV1(null), /1 MiB/);
 });
 
 test('ignores no extra instrument fields and never manufactures telemetry or controller status', () => {
-  const report = parseNexusTagMapV1(JSON.stringify(valid));
+  const report = parseNexusenaTagMapV1(JSON.stringify(valid));
   const serialized = JSON.stringify(report);
   for (const disallowed of ['connectedTo', 'setpoint', 'confidence', 'plcAddress', 'currentValue', 'apiKey']) {
     assert.equal(serialized.includes(disallowed), false);

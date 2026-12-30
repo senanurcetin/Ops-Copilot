@@ -17,7 +17,7 @@ export function formatSyntheticRecoveryEvidence({
   }
   return Object.freeze({
     kind:'synthetic-webhook-recovery-v1',
-    environment:'demo-nexus-ops-isolation-localhost',
+    environment:'demo-nexusena-ops-isolation-localhost',
     scenario:'tcp-proxy-disconnect-kill-new-client-replay',
     sampleCount:1,
     measuredReplayVerificationMs:replayVerificationMs,

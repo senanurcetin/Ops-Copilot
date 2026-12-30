@@ -29,6 +29,15 @@ const nextConfig: NextConfig = {
       }
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: '/developer-tools/nexus-tag-map',
+        destination: '/developer-tools/nexusena-tag-map',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

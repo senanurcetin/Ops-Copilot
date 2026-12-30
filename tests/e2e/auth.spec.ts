@@ -5,7 +5,7 @@ test.describe('Public login and protected-route contract', () => {
     await page.goto('/login');
     await expect(page).toHaveTitle(/Ops-Copilot/i);
     await expect(page.getByRole('heading', { name: 'Ops-Copilot' })).toBeVisible();
-    await expect(page.getByRole('img', { name: 'NEXUS' })).toBeVisible();
+    await expect(page.getByRole('img', { name: 'NEXUSENA' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Sign in with Google' })).toBeVisible();
     await expect(page.locator('input[type="password"]')).toHaveCount(0);
   });

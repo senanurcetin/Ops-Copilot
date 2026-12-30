@@ -55,4 +55,4 @@ The manual `.github/workflows/e2e-tests.yml` remains unchanged; do not mark
 it required or silently suppress failed/skipped authenticated coverage.
 Track remaining auth E2E and production checks under
 [readiness #109](https://github.com/senanurcetin/Ops-Copilot/issues/109)
-and [NEXUS release #48](https://github.com/senanurcetin/Ops-Copilot/issues/48).
+and [NEXUSENA release #48](https://github.com/senanurcetin/Ops-Copilot/issues/48).

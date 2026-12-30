@@ -100,9 +100,9 @@ export function CaseStudyOverview() {
         <section className="overflow-hidden rounded-3xl border border-[#294764] bg-[#102238]/95 shadow-xl shadow-[#061524]/80 backdrop-blur">
           <div className="grid gap-8 px-6 py-8 md:grid-cols-[1.4fr_0.9fr] md:px-10 md:py-10">
             <div className="space-y-6">
-              <div className="flex items-center gap-3" aria-label="NEXUS engineering brand">
-                <Image src="/nexus-x.svg" width={52} height={52} alt="" aria-hidden="true" unoptimized className="h-12 w-12 shrink-0 object-contain" />
-                <Image src="/nexus-wordmark.svg" width={172} height={52} alt="NEXUS" unoptimized className="h-12 w-auto max-w-[45vw] object-contain" />
+              <div className="flex items-center gap-3" aria-label="NEXUSENA engineering brand">
+                <Image src="/nexusena-x.svg" width={52} height={52} alt="" aria-hidden="true" unoptimized className="h-12 w-12 shrink-0 object-contain" />
+                <Image src="/nexusena-wordmark.svg" width={172} height={52} alt="NEXUSENA" unoptimized className="h-12 w-auto max-w-[45vw] object-contain" />
                 <span className="hidden border-l border-cyan-400/30 pl-3 text-xs font-semibold uppercase tracking-[.2em] text-cyan-200 sm:inline">Industrial AI</span>
               </div>
               <div className="flex flex-wrap gap-2">

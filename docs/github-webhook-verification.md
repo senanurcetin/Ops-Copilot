@@ -96,7 +96,7 @@ node --test tests/github-webhook-http.test.mjs
 webhook outbox transaction suite in addition to existing tenant isolation
 checks. It refuses to run unless both emulator hosts are localhost
 (`127.0.0.1:8080` and `127.0.0.1:9099`) and
-`FIREBASE_PROJECT_ID=demo-nexus-ops-isolation`. The existing isolated
+`FIREBASE_PROJECT_ID=demo-nexusena-ops-isolation`. The existing isolated
 GitHub Actions `firestore-isolation` job runs this suite with
 `firebase-tools@14 emulators:exec`; it never uses a production project.
 
